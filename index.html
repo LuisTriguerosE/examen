@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Tareas - Programación V</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="image_3.jpg" alt="Icono tareas" class="logo">
+      <h1 class="app-title">Gestión de Tareas - PrograV</h1>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+    
+    </nav>
+  </header>
+
+  <main id="app" class="grid container">
+    <!-- Panel autentificación -->
+    <section class="card auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title">Acceso de Usuario</h2>
+
+      <div id="auth-forms">
+        <form id="register-form" class="auth-form" novalidate>
+          <h3>Crear usuario</h3>
+          <label for="reg-username">Nombre de usuario</label>
+          <input id="reg-username" type="text" maxlength="50" required placeholder="usuario" />
+          <label for="reg-display">Nombre visible</label>
+          <input id="reg-display" type="text" maxlength="100" placeholder="LuisTRI" />
+          <button id="btn-register" type="submit">Registrar</button>
+        </form>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <h3>Iniciar sesión</h3>
+          <label for="login-username">Nombre de usuario</label>
+          <input id="login-username" type="text" maxlength="50" required placeholder="usuario" />
+          <button id="btn-login" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <div id="auth-msg" class="form-msg" aria-live="polite"></div>
+
+      <div id="session-info" class="session-info hide" aria-live="polite">
+        <p>Conectado como <strong id="session-name"></strong></p>
+        <button id="btn-logout" class="secondary">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- Panel tareas -->
+    <section class="card tasks-card" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Tareas del usuario</h2>
+
+      <div class="preset-actions" aria-hidden="false">
+        <span>Asignar rápida:</span>
+        <button class="preset" data-task="Cortar pasto">Cortar pasto</button>
+        <button class="preset" data-task="Regar plantas">Regar plantas</button>
+        <button class="preset" data-task="Comida a perro">Comida a perro</button>
+      </div>
+
+      <form id="task-form" class="task-form" novalidate>
+        <label for="descripcion">Descripción</label>
+        <input id="descripcion" type="text" maxlength="200" placeholder="Nueva tarea..." required />
+        <div class="form-actions">
+          <button id="guardar" type="submit">Guardar Tarea</button>
+          <button id="cancel" type="button" class="secondary">Cancelar</button>
+        </div>
+        <div id="form-msg" class="form-msg" aria-live="polite"></div>
+      </form>
+
+      <div id="tasks-container" class="tasks-container" aria-live="polite"></div>
+      <div id="empty" class="empty">Inicia sesión para ver y administrar tus tareas</div>
+    </section>
+
+    
+  </main>
+
+ 
+
+  <script src="app.js"></script>
+</body>
+</html>
